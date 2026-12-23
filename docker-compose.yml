@@ -1,0 +1,14 @@
+# One container runs the app, the AI sandbox and the queue worker (the same three processes as `composer dev`).
+# The project folder is mounted into it, so edits on your machine take effect without rebuilding.
+services:
+  app:
+    build: .
+    init: true
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    environment:
+      APP_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${APP_PORT:-8765}:8765"
+      - "127.0.0.1:${AI_PORT:-8766}:8766"
+    volumes:
+      - .:/app
